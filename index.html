@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPE Egypt YP Summit | Badge Generator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef2f5;
+        text-align: center;
+        padding: 20px;
+    }
+    .form-container, .badge {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 300px;
+        margin: 15px auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+    .badge {
+        display: none;
+    }
+    .badge h2 {
+        margin: 8px 0;
+        font-size: 18px;
+        font-weight: bold;
+        color: #0c4a85;
+    }
+    .badge span {
+        font-size: 14px;
+        display: block;
+        margin-top: 4px;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+    }
+    button {
+        width: 100%;
+        background: #0c4a85;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #08345b;
+    }
+    .photo {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: #ddd center/cover no-repeat;
+        margin: 10px auto;
+    }
+</style>
+</head>
+<body>
+
+<h2>SPE Egypt YP Summit</h2>
+<h4>Attendee Badge Generator</h4>
+
+<div class="form-container">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="company" placeholder="Company" required>
+    <input type="file" id="photo" accept="image/*" required>
+    <button onclick="generate()">Generate Badge</button>
+</div>
+
+<div class="badge" id="badge">
+    <h2>I am Attending</h2>
+    <div class="photo" id="badgePhoto"></div>
+    <span id="badgeName"></span>
+    <span id="badgeCompany"></span>
+</div>
+
+<script>
+function generate() {
+    const name = document.getElementById("name").value;
+    const company = document.getElementById("company").value;
+    const photo = document.getElementById("photo").files[0];
+
+    if (!name || !company || !photo) return;
+
+    document.getElementById("badgeName").innerText = name;
+    document.getElementById("badgeCompany").innerText = company;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById("badgePhoto").style.backgroundImage =
+        `url('${e.target.result}')`;
+    };
+    reader.readAsDataURL(photo);
+
+    document.getElementById("badge").style.display = "block";
+}
+</script>
+
+</body>
+</html>
